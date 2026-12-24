@@ -6,7 +6,7 @@
     <meta name="description" content="王凯，UE5 / UE4 客户端开发。C++ 为主，熟悉 HTN、行为树、GAS 与 ListenServer。现于奥拓盖母负责《麦琪的花园》，此前参与已上线《卡库远古封印》。">
     <link rel="canonical" href="https://wangk0221.github.io/">
     <meta name="author" content="王凯">
-    <meta name="theme-color" content="#12110e">
+    <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="dark">
     <meta name="format-detection" content="telephone=no">
     <meta property="og:title" content="王凯 · UE5 客户端开发">
@@ -16,8 +16,8 @@
     <meta property="og:locale" content="zh_CN">
     <title>王凯 · UE5 客户端开发</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/serif-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/sans-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
       {
@@ -40,6 +40,7 @@
     </script>
   </head>
   <body>
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
     <a class="skip" href="#content">跳到正文</a>
     <header class="topbar">
       <div class="wrap bar">
@@ -56,16 +57,16 @@
 
     <main id="content">
       <div class="wrap">
-        <section class="hero" id="top">
+        <section class="hero reveal" id="top">
           <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>在职 · 奥拓盖母（AutoGame） · 深圳</p>
           <h1>王凯</h1>
           <p class="headline">UE5 客户端开发</p>
           <p class="en-role">Gameplay Programmer · Unreal Engine</p>
           <p class="lede">
-            C++ 为主，蓝图与 UnLua 可协作。主做两块：HTN 与行为树驱动的 NPC 决策、日程；以及 GAS、表驱动的技能、装备与 Buff。
+            C++ 为主，做 UE 客户端 Gameplay 与游戏 AI。重点是 HTN、行为树驱动的 NPC 决策与日程，以及 GAS、表驱动的技能、装备和 Buff。
           </p>
           <p class="lede">
-            现负责《麦琪的花园》的 NPC 行为、工作日程与营地生活，跟进至 Steam 抢先体验上线。此前参与已上线《卡库远古封印》，并在易思完成从登录大厅到 Dedicated Server 对局的客户端链路。
+            现负责《麦琪的花园》，跟进至 Steam 抢先体验。此前参与已上线《卡库远古封印》，全平台累计销量 10 万+；并在易思完成从登录大厅到 Dedicated Server 对局的客户端链路。
           </p>
           <ul class="focus" aria-label="核心方向">
             <li>C++</li>
@@ -100,25 +101,25 @@
           </ul>
         </section>
 
-        <section class="section" id="work">
+        <section class="section reveal" id="work">
           <header class="section-head">
             <p class="index">01</p>
             <h2>工作经历</h2>
+            <p class="section-note">从近到远。项目名可点进对应经历。</p>
           </header>
           <ol class="jobs">
-            <li class="job">
+            <li class="job is-current">
               <div class="when">
                 <time datetime="2025-09">2025.09 — 2027.01</time>
                 <span class="badge"><span class="pulse" aria-hidden="true"></span>在职</span>
               </div>
               <div class="what">
                 <h3>奥拓盖母（AutoGame）</h3>
-                <p class="role">客户端组 · UE5 客户端开发</p>
-                <p class="place">深圳</p>
+                <p class="role">客户端组 · UE5 客户端开发 · 深圳</p>
                 <ul class="bullets">
-                  <li>负责《<a class="jump" href="#magi">麦琪的花园</a>》基于 HTN 架构的 NPC 行为决策、工作日程与营地生活。</li>
-                  <li>负责畜牧、聚餐、限时活动玩法，实现主要界面与手柄适配。</li>
-                  <li>负责性能、存档一致性与联机关键逻辑的稳定性，跟进至 Steam 抢先体验上线。</li>
+                  <li>负责《<a class="jump" href="#magi">麦琪的花园</a>》基于 HTN 的 NPC 行为决策、工作日程与营地生活。</li>
+                  <li>负责畜牧、聚餐、限时活动，以及主要界面与手柄适配。</li>
+                  <li>负责性能、存档一致性与联机关键逻辑，跟进至 Steam 抢先体验上线。</li>
                 </ul>
               </div>
             </li>
@@ -128,12 +129,11 @@
               </div>
               <div class="what">
                 <h3>易思软件</h3>
-                <p class="role">技术部 · UE5 客户端开发</p>
-                <p class="place">深圳</p>
+                <p class="role">技术部 · UE5 客户端开发 · 深圳</p>
                 <ul class="bullets">
-                  <li>负责 <a class="jump" href="#nexus">Nexus</a> 的登录大厅、选角界面、商店系统到局内对战。</li>
-                  <li>负责基于 GAS 的技能、装备、Buff 系统，以及战场单位的 AI 行为决策与防御策略。</li>
-                  <li>负责基于 Dedicated Server 对局接入，保障匹配进房、状态同步与局内 HUD。</li>
+                  <li>负责 <a class="jump" href="#nexus">Nexus</a> 从登录大厅、选角、商店到局内对战的客户端流程。</li>
+                  <li>负责基于 GAS 的技能、装备、Buff，以及战场单位的 AI 决策与防御策略。</li>
+                  <li>负责 Dedicated Server 对局接入，保障匹配进房、状态同步与局内 HUD。</li>
                 </ul>
               </div>
             </li>
@@ -143,12 +143,11 @@
               </div>
               <div class="what">
                 <h3>槟果游戏</h3>
-                <p class="role">程序组 · UE4 客户端开发</p>
-                <p class="place">深圳</p>
+                <p class="role">程序组 · UE4 客户端开发 · 深圳</p>
                 <ul class="bullets">
-                  <li>负责《<a class="jump" href="#kaku">卡库远古封印</a>》的机关玩法、技能与 Buff、成就系统等 Gameplay。</li>
-                  <li>重构技能与 Buff 系统，实现成就系统，接入 Steam、WeGame 平台成就。</li>
-                  <li>负责缺陷修复、性能优化与逻辑迭代，定期更新，维护客户端系统功能稳定，并跟进至正式上线（全平台累计销量 10w+）。</li>
+                  <li>负责《<a class="jump" href="#kaku">卡库远古封印</a>》的机关玩法、技能与 Buff、成就等 Gameplay。</li>
+                  <li>重构技能与 Buff，实现成就系统，并接入 Steam、WeGame 平台成就。</li>
+                  <li>负责缺陷修复、性能优化与逻辑迭代，跟进至正式上线，全平台累计销量 10 万+。</li>
                 </ul>
               </div>
             </li>
@@ -158,25 +157,24 @@
               </div>
               <div class="what">
                 <h3>金山世游</h3>
-                <p class="role">技术部 · 游戏客户端开发</p>
-                <p class="place">武汉</p>
+                <p class="role">技术部 · 游戏客户端开发 · 武汉</p>
                 <ul class="bullets">
-                  <li>参与 UE5 项目的 UI 与 HUD 开发，负责战斗、技能、道具界面，以及触屏、键鼠和手柄的交互一致。</li>
-                  <li>参与 Unity 海外发行版的 SDK 接入与 Android 联调，覆盖登录绑定、支付、分享与问卷，支撑已上线产品在日韩欧美发行。</li>
+                  <li>参与 UE5 项目的战斗、技能、道具界面，以及触屏、键鼠和手柄的交互一致。</li>
+                  <li>参与 Unity 海外发行版的登录绑定、支付、分享与问卷接入，支撑已上线产品在日韩欧美发行。</li>
                 </ul>
               </div>
             </li>
           </ol>
         </section>
 
-        <section class="section" id="projects">
+        <section class="section reveal" id="projects">
           <header class="section-head">
             <p class="index">02</p>
             <h2>项目经历</h2>
-            <p class="section-note">上线项目附了商店页。代号项目没有公开链接。</p>
+            <p class="section-note">已上线项目附商店页。代号项目暂无公开链接。</p>
           </header>
           <div class="projects">
-            <article class="project is-live" id="magi">
+            <article class="project is-live reveal" id="magi">
               <div class="project-top">
                 <p class="status status-live">Steam 抢先体验</p>
                 <p class="project-time"><time datetime="2025-09">2025.09 — 2027.01</time></p>
@@ -206,7 +204,7 @@
               </div>
             </article>
 
-            <article class="project" id="nexus">
+            <article class="project reveal" id="nexus">
               <div class="project-top">
                 <p class="status">未公开</p>
                 <p class="project-time"><time datetime="2024-09">2024.09 — 2025.09</time></p>
@@ -231,7 +229,7 @@
               </div>
             </article>
 
-            <article class="project is-shipped" id="kaku">
+            <article class="project is-shipped reveal" id="kaku">
               <div class="project-top">
                 <p class="status status-shipped">已上线</p>
                 <p class="project-time"><time datetime="2022-10">2022.10 — 2024.09</time></p>
@@ -292,13 +290,14 @@
           </div>
         </section>
 
-        <section class="section" id="skills">
+        <section class="section reveal" id="skills">
           <header class="section-head">
             <p class="index">03</p>
             <h2>专业技能</h2>
+            <p class="section-note">按引擎、Gameplay、联机和工程习惯分组。</p>
           </header>
           <div class="skill-grid">
-            <section class="skill-group">
+            <section class="skill-group reveal">
               <h3>引擎</h3>
               <p class="skill-line">UE5 / UE4，C++ 为主，熟悉蓝图与 UnLua，有 TypeScript 经验</p>
               <ul class="chips">
@@ -309,7 +308,7 @@
                 <li>TypeScript</li>
               </ul>
             </section>
-            <section class="skill-group">
+            <section class="skill-group reveal">
               <h3>Gameplay / AI</h3>
               <p class="skill-line">GAS、HTN、行为树、EQS</p>
               <ul class="chips">
@@ -319,7 +318,7 @@
                 <li>EQS</li>
               </ul>
             </section>
-            <section class="skill-group">
+            <section class="skill-group reveal">
               <h3>系统</h3>
               <p class="skill-line">ListenServer 下的关键逻辑与状态一致</p>
               <ul class="chips">
@@ -327,7 +326,7 @@
                 <li>状态一致</li>
               </ul>
             </section>
-            <section class="skill-group">
+            <section class="skill-group reveal">
               <h3>工程</h3>
               <p class="skill-line">Git / SVN，熟悉常用设计模式与面向对象设计，了解 ECS 框架</p>
               <ul class="chips">
@@ -337,7 +336,7 @@
                 <li>ECS</li>
               </ul>
             </section>
-            <section class="skill-group skill-span">
+            <section class="skill-group skill-span reveal">
               <h3>AI 辅助开发</h3>
               <p class="skill-line">使用 Cursor、Codex、Claude 辅助编码与问题排查，了解 Prompt、Skill 与 MCP</p>
               <ul class="chips">
@@ -352,7 +351,7 @@
           </div>
         </section>
 
-        <section class="section" id="education">
+        <section class="section reveal" id="education">
           <header class="section-head">
             <p class="index">04</p>
             <h2>教育经历</h2>
@@ -380,10 +379,11 @@
           </ul>
         </section>
 
-        <section class="section" id="contact">
+        <section class="section reveal" id="contact">
           <header class="section-head">
             <p class="index">05</p>
             <h2>联系</h2>
+            <p class="section-note">方便的话直接发邮件，或先下载 PDF。</p>
           </header>
           <a class="contact-mail" href="mailto:1505593776@qq.com">1505593776@qq.com</a>
           <div class="contact-row">
@@ -401,6 +401,7 @@
         <p>更新于 2026.12</p>
       </div>
     </footer>
+    <script src="sky.js"></script>
     <script src="main.js"></script>
   </body>
 </html>

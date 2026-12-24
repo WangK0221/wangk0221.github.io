@@ -41,14 +41,35 @@
   );
   spy();
 
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (!reduceMotion.matches && "IntersectionObserver" in window && reveals.length) {
+    document.documentElement.classList.add("js-reveal");
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+    reveals.forEach(function (node) {
+      observer.observe(node);
+    });
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
     var label = btn.textContent;
     btn.addEventListener("click", function () {
       var value = btn.getAttribute("data-copy");
       var finish = function (ok) {
         btn.textContent = ok ? "已复制" : "请手动复制";
+        btn.classList.toggle("is-copied", ok);
         window.setTimeout(function () {
           btn.textContent = label;
+          btn.classList.remove("is-copied");
         }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {

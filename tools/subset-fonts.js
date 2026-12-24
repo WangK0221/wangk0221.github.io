@@ -7,7 +7,6 @@
 // 源字体（github.com/notofonts/noto-cjk）：
 //   NotoSansCJKsc-Regular.otf  -> fonts/sans-400.woff2   全页用字
 //   NotoSansCJKsc-Bold.otf     -> fonts/sans-700.woff2   只含加粗处用字
-//   NotoSerifCJKsc-Bold.otf    -> fonts/serif-700.woff2  只含标题用字
 // fonts/mono-400.woff2 只有拉丁字符，不用重做。
 
 const fs = require("fs");
@@ -31,8 +30,8 @@ const jsText = (js.match(/"[^"]*[^\x00-\x7f][^"]*"/g) || []).join("");
 // 全页文字，加上 main.js 里会写进页面的中文提示。
 const allText = ASCII + strip(body) + jsText;
 
-// 用到粗体（Kai Serif 700 / Kai Sans 700）的地方：标题、strong，以及下面这些 class。
-// 在 styles.css 里给别的元素加了衬线或粗体，要同步加到这里。
+// 用到粗体（Kai Sans 700）的地方：标题、strong，以及下面这些 class。
+// 在 styles.css 里给别的元素加了粗体，要同步加到这里。
 const BOLD_CLASSES = ["brand", "headline", "contact-mail", "btn-primary"];
 let boldText = ASCII;
 for (const m of body.matchAll(/<(h[1-4]|strong|b)\b[^>]*>([\s\S]*?)<\/\1>/g)) boldText += strip(m[2]);
@@ -48,7 +47,6 @@ const uniq = (s) => Array.from(new Set(Array.from(s.replace(/\s/g, " ")))).join(
 const JOBS = [
   { src: "NotoSansCJKsc-Regular.otf", out: "sans-400.woff2", family: "Kai Sans", style: "Regular", text: uniq(allText) },
   { src: "NotoSansCJKsc-Bold.otf", out: "sans-700.woff2", family: "Kai Sans", style: "Bold", text: uniq(boldText) },
-  { src: "NotoSerifCJKsc-Bold.otf", out: "serif-700.woff2", family: "Kai Serif", style: "Bold", text: uniq(boldText) },
 ];
 
 // ---- sfnt 读写：只为了把 name 表换成改名后的版本（OFL 再分发时不沿用原名） ----

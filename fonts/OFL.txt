@@ -1,9 +1,9 @@
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Noto'.
 Copyright 2012 Google Inc. All Rights Reserved.
 
-These webfonts are subset Modified Versions of Noto Sans CJK SC, Noto Serif CJK SC,
+These webfonts are subset Modified Versions of Noto Sans CJK SC
 and Noto Sans Mono. The Reserved Font Name "Noto" is not used. The modified
-names are Kai Sans, Kai Serif, and Kai Mono.
+names are Kai Sans and Kai Mono.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
