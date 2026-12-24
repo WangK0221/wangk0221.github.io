@@ -23,6 +23,7 @@ python -m http.server 8000
 - `#skills` 技能
 - `#education` 教育
 - `#contact` 联系方式
+- `resume.pdf` 可下载的文件简历
 
 邮箱和电话在三个地方：`<head>` 里的 JSON-LD、首屏（`.hero`）和联系区（`#contact`），其中邮箱还写在按钮的 `mailto:` 和 `data-copy` 里。改的时候全文搜一遍旧值再替换。主色在 `styles.css` 的 `--gold`。
 

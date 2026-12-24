@@ -234,6 +234,24 @@ h1 {
 
 .lede + .lede { margin-top: 10px; }
 
+.focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus li {
+  padding: 5px 10px;
+  border: 1px solid rgba(230, 179, 90, 0.28);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -411,6 +429,12 @@ h1 {
   font-size: 0.95rem;
 }
 
+.place {
+  margin: 2px 0 0;
+  color: var(--faint);
+  font-size: 0.86rem;
+}
+
 .bullets {
   margin: 12px 0 0;
   padding: 0;
@@ -581,10 +605,17 @@ h1 {
 }
 
 .skill-group h3 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 1rem;
   font-weight: 700;
   color: var(--text);
+}
+
+.skill-line {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .chips {
@@ -726,11 +757,12 @@ h1 {
   }
   .section { padding-top: 96px; }
   .job {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-columns: 11rem minmax(0, 1fr);
     column-gap: 28px;
     padding: 28px 0;
   }
   .skill-grid { grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+  .skill-span { grid-column: 1 / -1; }
   .certs { grid-template-columns: repeat(3, 1fr); }
   .project { padding: 26px 26px 20px; }
 }
@@ -779,7 +811,7 @@ h1 {
   .section { padding-top: 26px; }
   .job { padding: 14px 0; }
   .project { padding: 14px 16px; }
-  .hero::before { display: none; }
+  .hero::before, .focus { display: none; }
   .job, .minor, .certs li, .bullets li, .edu { break-inside: avoid; }
   .section-head, .project-top, h3, h4 { break-after: avoid; }
   .earlier { margin-top: 18px; }
