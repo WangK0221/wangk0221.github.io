@@ -1,4 +1,5 @@
 (function () {
+  // 背景星点与稀疏连线。减少动态效果时只画一帧；精细指针下跟随鼠标高光。
   var canvas = document.getElementById("sky");
   if (!canvas || !canvas.getContext) return;
 
@@ -205,12 +206,12 @@
 
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", setPointer, { passive: true });
-  window.addEventListener("pointerleave", clearPointer);
-  document.addEventListener("mouseleave", clearPointer);
+  window.addEventListener("pointerout", function (event) {
+    if (!event.relatedTarget) clearPointer();
+  });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop();
     else start();
   });
   if (reduce.addEventListener) reduce.addEventListener("change", start);
-  else if (reduce.addListener) reduce.addListener(start);
 })();

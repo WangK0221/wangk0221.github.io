@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 按 index.html / main.js 里实际用到的字重新生成 fonts/*.woff2。
+// 按 index.html、main.js、sky.js 里实际用到的字重新生成 fonts/sans-*.woff2。
 //
 //   npm install --no-save subset-font
 //   node tools/subset-fonts.js <放着 Noto 源字体的目录>
@@ -22,12 +22,14 @@ if (!srcDir) {
 
 const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const js = fs.readFileSync(path.join(root, "main.js"), "utf8");
+const js = ["main.js", "sky.js"]
+  .map((file) => fs.readFileSync(path.join(root, file), "utf8"))
+  .join("\n");
 const body = html.slice(html.indexOf("<body")).replace(/<script[\s\S]*?<\/script>/g, "");
 const strip = (s) => s.replace(/<[^>]+>/g, "");
 const jsText = (js.match(/"[^"]*[^\x00-\x7f][^"]*"/g) || []).join("");
 
-// 全页文字，加上 main.js 里会写进页面的中文提示。
+// 全页文字，加上脚本里会写进页面的中文提示。
 const allText = ASCII + strip(body) + jsText;
 
 // 用到粗体（Kai Sans 700）的地方：标题、strong，以及下面这些 class。

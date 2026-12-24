@@ -1,4 +1,5 @@
 (function () {
+  // 目录高亮、滚动后的顶栏边线、入场动画，以及复制邮箱。
   var bar = document.querySelector(".topbar");
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
   var sections = links
@@ -60,39 +61,21 @@
     });
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
-    var label = btn.textContent;
-    btn.addEventListener("click", function () {
-      var value = btn.getAttribute("data-copy");
-      var finish = function (ok) {
-        btn.textContent = ok ? "已复制" : "请手动复制";
-        btn.classList.toggle("is-copied", ok);
-        window.setTimeout(function () {
-          btn.textContent = label;
-          btn.classList.remove("is-copied");
-        }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(function () { finish(true); }).catch(function () {
-          try {
-            fallback(value);
-            finish(true);
-          } catch (error) {
-            finish(false);
-          }
-        });
-      } else {
-        try {
-          fallback(value);
-          finish(true);
-        } catch (error) {
-          finish(false);
-        }
-      }
-    });
-  });
+  function copyText(value) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(value).catch(function () {
+        fallbackCopy(value);
+      });
+    }
+    try {
+      fallbackCopy(value);
+      return Promise.resolve();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
 
-  function fallback(value) {
+  function fallbackCopy(value) {
     var input = document.createElement("textarea");
     input.value = value;
     input.setAttribute("readonly", "");
@@ -109,4 +92,25 @@
     document.body.removeChild(input);
     if (!ok) throw new Error("copy failed");
   }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener("click", function () {
+      copyText(btn.getAttribute("data-copy")).then(
+        function () {
+          btn.textContent = "已复制";
+          btn.classList.add("is-copied");
+        },
+        function () {
+          btn.textContent = "请手动复制";
+          btn.classList.remove("is-copied");
+        }
+      ).then(function () {
+        window.setTimeout(function () {
+          btn.textContent = label;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      });
+    });
+  });
 })();
