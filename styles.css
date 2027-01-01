@@ -181,20 +181,6 @@ main,
   font-size: 0.86rem;
 }
 
-.pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--live);
-  flex: none;
-  animation: pulse 2.2s ease-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(104, 204, 140, 0.45); }
-  70% { box-shadow: 0 0 0 6px rgba(104, 204, 140, 0); }
-}
-
 h1 {
   margin: 18px 0 0;
   font-weight: 700;
@@ -400,15 +386,6 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
-.job.is-current {
-  margin-top: 18px;
-  padding: 20px 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--bg-elev);
-  backdrop-filter: blur(10px);
-}
-
 .when {
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -416,16 +393,6 @@ h1 {
 }
 
 .when time { white-space: nowrap; }
-
-.badge {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  margin-top: 8px;
-  font-size: 0.75rem;
-  color: var(--live);
-}
 
 .what h3,
 .edu h3,
@@ -779,7 +746,6 @@ h1 {
     column-gap: 28px;
     padding: 24px 0;
   }
-  .job.is-current { padding: 22px 20px; }
   .skill-grid { grid-template-columns: 1fr 1fr; }
   .skill-span { grid-column: 1 / -1; }
   .certs { grid-template-columns: repeat(3, 1fr); }
@@ -850,7 +816,7 @@ h1 {
   }
   html { font-size: 12.5px; }
   body { background: #fff; line-height: 1.55; }
-  .sky, .topbar, .actions, .site-foot, .skip, .pulse, [data-copy], #contact { display: none !important; }
+  .sky, .topbar, .actions, .site-foot, .skip, [data-copy], #contact { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero { padding-top: 0; }
   h1 { font-size: 2.2rem; }
