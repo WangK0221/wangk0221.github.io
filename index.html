@@ -132,7 +132,7 @@
                 <p class="role">技术部 · UE5 客户端开发 · 深圳</p>
                 <ul class="bullets">
                   <li>负责 <a class="jump" href="#nexus">Nexus</a> 从登录大厅、选角、商店到局内对战的客户端流程。</li>
-                  <li>负责基于 GAS 的技能、装备、Buff，以及战场单位的 AI 决策与防御策略。</li>
+                  <li>基于 GAS 开发技能、装备和 Buff 系统，负责战场单位 AI 与三路推塔规则。</li>
                   <li>负责 Dedicated Server 对局接入，保障匹配进房、状态同步与局内 HUD。</li>
                 </ul>
               </div>
@@ -171,7 +171,7 @@
           <header class="section-head">
             <p class="index">02</p>
             <h2>项目经历</h2>
-            <p class="section-note">已上线项目附商店页。代号项目暂无公开链接。</p>
+            <p class="section-note">已上线项目附商店页。<a class="jump" href="#aegis">个人作品《长夜之誓》</a> 提供实机截图与源码。</p>
           </header>
           <div class="projects">
             <article class="project reveal" id="magi">
@@ -210,20 +210,22 @@
                 <p class="project-time"><time datetime="2024-09">2024.09 — 2025.09</time></p>
               </div>
               <h3>代号：Nexus</h3>
-              <p class="en">MOBA Shooter · UE5 GamePlay</p>
+              <p class="en">MOBA Shooter · UE5 Gameplay</p>
               <p class="project-meta">UE5 · C++ · 易思软件</p>
-              <p class="desc">自研二次元风格 MOBA 射击对战。玩家经大厅组队、房间选人进入 Dedicated Server 对局。</p>
+              <p class="desc">二次元风格 MOBA 射击游戏。双方沿上、中、下三路推进，摧毁敌方防御塔与水晶。</p>
               <ul class="bullets">
-                <li>实现大厅与开局流程，包括好友、聊天、商店、符文、战绩，以及组队匹配、选人预览、技能展示和倒计时。</li>
-                <li>基于 GAS 做技能授予、装备属性注入与 Buff，道具、技能与效果按 DataTable 扩展，降低常规内容接入成本。</li>
-                <li>基于行为树实现小兵、野怪、防御塔、水晶等战场单位。</li>
-                <li>对接 Dedicated Server 与登录、网关、中心服，完成匹配进房和对局状态同步，并实现击杀播报、小地图、商店等局内 HUD。</li>
+                <li>基于行为树与黑板实现小兵、野怪和防御塔 AI。防御塔在射程内锁定敌方单位，目标死亡或脱离射程时重新索敌。</li>
+                <li>实现三路防御塔由外向内逐座解锁。任一路水晶被摧毁后，主水晶可受攻击，分路水晶重生时重新判定。</li>
+                <li>基于 GAS 实现技能授予、装备属性加成与 Buff，用 DataTable 配置技能、道具和效果参数。</li>
+                <li>开发好友、聊天、商店、符文和战绩等大厅功能，串联组队匹配、选角预览与开局倒计时。</li>
+                <li>对接登录服、网关、中心服与 Dedicated Server，完成进房和对局状态同步，实现击杀播报与小地图。</li>
               </ul>
               <div class="project-foot">
                 <ul class="tags" aria-label="技术关键词">
+                  <li>行为树</li>
+                  <li>黑板</li>
                   <li>GAS</li>
                   <li>DataTable</li>
-                  <li>行为树</li>
                   <li>Dedicated Server</li>
                 </ul>
               </div>
@@ -253,6 +255,32 @@
                 <a class="out" href="https://store.steampowered.com/app/1179580/KAKU_Ancient_Seal/?l=schinese" target="_blank" rel="noopener noreferrer">
                   Steam 商店页
                   <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.2 3.2h4.6v4.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">（新窗口打开）</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project reveal" id="aegis">
+              <div class="project-top">
+                <p class="status">个人作品 · 可玩演示</p>
+              </div>
+              <h3>Aegis · 长夜之誓</h3>
+              <p class="project-meta">UE5.9 · C++ · 蓝图 · Windows</p>
+              <p class="desc">俯视角塔防游戏。玩家提前备好工事，观察敌人的来路，再决定把塔部署在哪段城墙上。</p>
+              <ul class="bullets">
+                <li>按工事类型管理建造队列，同类排队、不同类并行。落塔成功后才扣库存，取消选址可重新部署。</li>
+                <li>将鼠标射线命中点投影到墙顶中线，逐格吸附并检查占用，避免塔体挂在侧墙或重叠。</li>
+                <li>根据防御塔等级和双方攻防差异调整敌人强度。在打包版中通过自动化对局验证四波共 20 个敌人的生成及胜负判定。</li>
+              </ul>
+              <div class="project-foot">
+                <ul class="tags" aria-label="技术关键词">
+                  <li>建造系统</li>
+                  <li>动态难度</li>
+                  <li>UMG</li>
+                </ul>
+                <a class="out" href="https://github.com/WangK0221/Aegis" target="_blank" rel="noopener noreferrer">
+                  实机截图与源码
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.2 3.2h4.6v4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span class="sr-only">（新窗口打开）</span>
                 </a>
               </div>
@@ -398,7 +426,7 @@
     <footer class="site-foot">
       <div class="wrap foot">
         <p>王凯 · UE5 客户端开发</p>
-        <p>更新于 2026.12</p>
+        <p>更新于 2027.01</p>
       </div>
     </footer>
     <script src="sky.js"></script>
